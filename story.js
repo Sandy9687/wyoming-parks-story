@@ -90,9 +90,14 @@
   }
 
   // ---------- data ----------
+  // On a web server the four data files are fetched. When the page is opened straight from disk (file:///),
+  // browsers block fetch, so the same data bundled in data/story_data.js (window.PARKS_DATA) is used instead.
   Promise.all(['land_managers.json', 'nps_units.geojson', 'nps_visitation.json', 'state_parks.geojson'].map(function (f) {
     return fetch('data/' + f).then(function (r) { if (!r.ok) throw new Error(f); return r.json(); });
-  })).then(function (d) { build(d[0], d[1], d[2], d[3]); }).catch(function (e) {
+  })).catch(function (e) {
+    if (window.PARKS_DATA) return window.PARKS_DATA;
+    throw e;
+  }).then(function (d) { build(d[0], d[1], d[2], d[3]); }).catch(function (e) {
     document.querySelector('.story-steps').insertAdjacentHTML('afterbegin', '<p class="step-note">Data could not be loaded (' + esc(e.message) + ').</p>');
   });
 
