@@ -1,0 +1,87 @@
+{
+ "source": "USGS Protected Areas Database of the United States (PAD-US) 4.1, Category = Fee, State_Nm = WY",
+ "wyoming_total_acres_reference": 62603000,
+ "by_manager_type": [
+  {
+   "code": "FED",
+   "name": "Federal",
+   "acres": 30011699,
+   "pct_of_wyoming": 47.9
+  },
+  {
+   "code": "STAT",
+   "name": "State",
+   "acres": 4051347,
+   "pct_of_wyoming": 6.5
+  },
+  {
+   "code": "NGO",
+   "name": "Nonprofit",
+   "acres": 29853,
+   "pct_of_wyoming": 0.0
+  },
+  {
+   "code": "LOC",
+   "name": "Local government",
+   "acres": 17204,
+   "pct_of_wyoming": 0.0
+  },
+  {
+   "code": "TRIB",
+   "name": "Tribal",
+   "acres": 5080,
+   "pct_of_wyoming": 0.0
+  },
+  {
+   "code": "DIST",
+   "name": "Special district",
+   "acres": 31,
+   "pct_of_wyoming": 0.0
+  },
+  {
+   "code": "UNK",
+   "name": "Unknown",
+   "acres": 23,
+   "pct_of_wyoming": 0.0
+  },
+  {
+   "code": "PVT",
+   "name": "Private",
+   "acres": 14,
+   "pct_of_wyoming": 0.0
+  }
+ ],
+ "federal_by_agency": [
+  {
+   "code": "BLM",
+   "name": "Bureau of Land Management",
+   "acres": 17494136,
+   "pct_of_wyoming": 27.9
+  },
+  {
+   "code": "USFS",
+   "name": "U.S. Forest Service",
+   "acres": 9271667,
+   "pct_of_wyoming": 14.8
+  },
+  {
+   "code": "NPS",
+   "name": "National Park Service",
+   "acres": 2330230,
+   "pct_of_wyoming": 3.7
+  },
+  {
+   "code": "USBR",
+   "name": "Bureau of Reclamation",
+   "acres": 784761,
+   "pct_of_wyoming": 1.3
+  },
+  {
+   "code": "FWS",
+   "name": "U.S. Fish and Wildlife Service",
+   "acres": 130905,
+   "pct_of_wyoming": 0.2
+  }
+ ],
+ "public_and_nonprofit_fee_acres": 34115237
+}

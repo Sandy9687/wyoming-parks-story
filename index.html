@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wyoming's parks and public lands: a story map | Sandip Pantha</title>
+<meta name="description" content="A scrolling story map of Wyoming's national parks, state parks and public lands, with a visitation dashboard built from NPS and USGS PAD-US data.">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../explorer/leaflet/leaflet.css">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#top" class="nav-mark"><b>S. Pantha</b> · GISc &amp; ENR</a>
+    <ul class="nav-links"><li><a href="../../projects.html">Projects</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+  </div>
+</header>
+
+<section class="subhero">
+  <div class="hero-scrim"></div>
+  <div class="wrap" style="position:relative;">
+    <a class="back-link" href="../../projects.html">← Back to projects</a>
+    <h1>Wyoming's parks and public lands</h1>
+    <div class="subhero-meta"><span>Story map and dashboard</span><span>Leaflet · Python · NPS IRMA · USGS PAD-US</span><span>Scroll to read</span></div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-map-wrap"><div id="map" role="application" aria-label="Map that changes as you scroll through the story"></div><div id="map-legend" class="map-legend"></div></div>
+  <div class="story-steps">
+    <article class="step" data-step="intro">
+      <p class="step-num">01</p>
+      <h2>Almost half of Wyoming belongs to all of us</h2>
+      <p>Federal agencies own <b id="t-fed-pct">48%</b> of Wyoming's land, about <b id="t-fed-ac">30 million</b> acres, and the state owns another <b id="t-stat-pct">6.5%</b>. That public land is where people hunt, graze cattle, camp, drill and hike, and it holds some of the most visited parks in the country.</p>
+      <div id="chart-managers" class="step-chart" aria-label="Bar chart of land owned by each federal agency"></div>
+      <p class="step-note">Fee-owned land in USGS PAD-US 4.1, as a share of Wyoming's 62.6 million acres. Lands held in trust for tribes, such as the Wind River Reservation, are recorded differently in PAD-US and are not counted here.</p>
+    </article>
+    <article class="step" data-step="nps">
+      <p class="step-num">02</p>
+      <h2>Seven National Park Service units</h2>
+      <p>The National Park Service manages <b id="t-nps-ac">2.3 million</b> acres in Wyoming across seven units, from Yellowstone, the first national park, to Fort Laramie, a 953 acre historic site on the North Platte River.</p>
+      <div id="list-nps" class="step-list"></div>
+    </article>
+    <article class="step" data-step="yell">
+      <p class="step-num">03</p>
+      <h2>Yellowstone and Grand Teton carry the load</h2>
+      <p id="t-big2"></p>
+      <div id="chart-visits" class="step-chart" aria-label="Line chart of yearly recreation visits to Yellowstone, Grand Teton and the Rockefeller Parkway"></div>
+      <p class="step-note">Recreation visits counted by the NPS. Yellowstone's count covers the whole park, including the parts in Montana and Idaho.</p>
+    </article>
+    <article class="step" data-step="season">
+      <p class="step-num">04</p>
+      <h2>A summer rush</h2>
+      <p id="t-season"></p>
+      <div id="chart-season" class="step-chart" aria-label="Bar chart of average visits by month at Yellowstone"></div>
+    </article>
+    <article class="step" data-step="small">
+      <p class="step-num">05</p>
+      <h2>The smaller sites</h2>
+      <p id="t-small"></p>
+      <div id="chart-small" class="step-chart" aria-label="Bar chart of visits to smaller park units"></div>
+    </article>
+    <article class="step" data-step="state">
+      <p class="step-num">06</p>
+      <h2>State parks follow the water</h2>
+      <p id="t-state"></p>
+      <div id="list-state" class="step-list"></div>
+      <p class="step-note">Wyoming State Parks, Historic Sites and Trails lands in USGS PAD-US 4.1. Several parks sit on Bureau of Reclamation reservoirs; see my <a href="../wyoming-reservoir-dashboard/index.html">reservoir storage dashboard</a> for how full they are today.</p>
+    </article>
+    <article class="step" data-step="history">
+      <p class="step-num">07</p>
+      <h2>And the trails west</h2>
+      <p>39 of the 49 state sites cover less than 500 acres, and many of these small ones are history rather than scenery. They include army forts such as Fort Bridger and Fort Phil Kearny, stage stations such as Point of Rocks and Granger, the Big Sandy Pony Express station, and rocks where emigrants on the Oregon, California and Mormon trails carved their names: Independence Rock, Names Hill and Register Cliff.</p>
+      <p class="step-note">Map colors follow the PAD-US designation type, which lists several forts and trail sites as state parks rather than historic sites.</p>
+    </article>
+  </div>
+</section>
+
+<section id="dashboard" style="padding-top:56px;">
+  <div class="wrap">
+    <p class="eyebrow-label">Dashboard</p>
+    <h2 class="section-title" style="font-size:30px;margin-bottom:10px;">Park visitation explorer</h2>
+    <p class="prose" style="margin:0 0 20px;">Pick a National Park Service unit to see its yearly and monthly visits.</p>
+    <div class="dash-controls">
+      <label for="unit">Park unit</label>
+      <select id="unit"></select>
+    </div>
+    <div class="stat-row" id="dash-kpis"></div>
+    <div class="dash-grid">
+      <div class="dash-card"><p class="panel-label">Recreation visits per year</p><div id="dash-annual" class="chart"></div></div>
+      <div class="dash-card"><p class="panel-label">Average visits by month, last 5 complete years</p><div id="dash-monthly" class="chart"></div></div>
+    </div>
+    <div class="table-scroll" style="margin-top:20px;">
+      <table class="data-table" id="dash-table"><thead><tr><th>Year</th><th>Recreation visits</th><th>Change from year before</th><th>Busiest month</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="thesis-box" style="margin-top:44px;">
+      <div class="tb-label">Data and method</div>
+      <p style="margin:0 0 10px;">A Python script (<a href="build_data.py" style="color:var(--teal);">build_data.py</a>) pulls four public sources and saves small files for this page: land ownership acres from the USGS Protected Areas Database (PAD-US 4.1, fee-owned land only, to avoid double counting overlapping designations), park boundaries from the National Park Service Land Resources Division, monthly recreation visits from the NPS Visitor Use Statistics service, and Wyoming State Parks lands from PAD-US. The story map is built with Leaflet; each section moves the map and switches layers as you scroll, using the browser's IntersectionObserver.</p>
+      <p style="margin:0;">Acres for park units are measured from the boundaries in an equal-area projection. State park acres are PAD-US GIS acres and include lands the state manages on Bureau of Reclamation reservoirs.</p>
+    </div>
+    <p class="eyebrow-label" style="margin-top:40px;">Code</p>
+    <div class="code-links">
+      <a href="build_data.py">build_data.py</a>
+      <a href="story.js">story.js</a>
+      <a href="README.md">README</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footer-bottom"><span>© 2026 Sandip Pantha</span><span>University of Wyoming · Laramie, WY</span></div></footer>
+<script src="../../explorer/leaflet/leaflet.js"></script>
+<script src="story.js"></script>
+</body>
+</html>
