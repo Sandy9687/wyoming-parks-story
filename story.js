@@ -1,5 +1,5 @@
 /* Wyoming's parks and public lands: scrolling story map + visitation dashboard.
-   Data files in data/ are built by build_data.py from NPS and USGS PAD-US sources. */
+   Data files in data/ are built by build_data.ipynb from NPS and USGS PAD-US sources. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };

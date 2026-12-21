@@ -9,7 +9,7 @@ lets readers explore monthly visits for each National Park Service unit.
 
 | File | What it does |
 |---|---|
-| `build_data.py` | Pulls the public data and writes small files to `data/` |
+| `build_data.ipynb` | Jupyter notebook, in explained sections, that pulls the public data and writes small files to `data/` |
 | `index.html`, `story.css`, `story.js` | The story map (Leaflet, IntersectionObserver) and dashboard (inline SVG charts) |
 | `data/land_managers.json` | Fee-owned acres in Wyoming by manager type and federal agency |
 | `data/nps_units.geojson` | Boundaries of the seven NPS units in Wyoming, simplified for the web |
@@ -38,7 +38,7 @@ lets readers explore monthly visits for each National Park Service unit.
 
 ```
 pip install -r requirements.txt
-python build_data.py            # all parts; or: python build_data.py land | nps | state_parks
+jupyter nbconvert --to notebook --execute --inplace build_data.ipynb   # or run the cells in VS Code
 python -m http.server 8000      # then open http://localhost:8000/
 ```
 
